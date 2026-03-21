@@ -1,7 +1,7 @@
 {
   "config": {
-    "configFile": "D:\\Naeem\\playwright\\pwtypescript1\\playwright.config.ts",
-    "rootDir": "D:/Naeem/playwright/pwtypescript1/tests",
+    "configFile": "D:\\Naeem\\Naeem Backup\\playwright\\pwtypescript1\\playwright.config.ts",
+    "rootDir": "D:/Naeem/Naeem Backup/playwright/pwtypescript1/tests",
     "forbidOnly": false,
     "fullyParallel": true,
     "globalSetup": null,
@@ -16,7 +16,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "D:/Naeem/playwright/pwtypescript1/test-results",
+        "outputDir": "D:/Naeem/Naeem Backup/playwright/pwtypescript1/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -24,10 +24,10 @@
         },
         "id": "chromium",
         "name": "chromium",
-        "testDir": "D:/Naeem/playwright/pwtypescript1/tests",
+        "testDir": "D:/Naeem/Naeem Backup/playwright/pwtypescript1/tests",
         "testIgnore": [],
         "testMatch": [
-          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+          "**/calendar.test.ts"
         ],
         "timeout": 30000
       }
@@ -59,21 +59,21 @@
     "shard": null,
     "tags": [],
     "updateSnapshots": "missing",
-    "updateSourceMethod": "3way",
+    "updateSourceMethod": "patch",
     "version": "1.58.1",
-    "workers": 1,
+    "workers": 4,
     "webServer": null
   },
   "suites": [
     {
-      "title": "alert.test.ts",
-      "file": "alert.test.ts",
+      "title": "calendar.test.ts",
+      "file": "calendar.test.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "Alert handling",
-          "ok": false,
+          "title": "Calendar demo using moment",
+          "ok": true,
           "tags": [],
           "tests": [
             {
@@ -84,72 +84,53 @@
               "projectName": "chromium",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 8299,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#confirm-demo')\nExpected: \u001b[32m\"You pressed Cancel!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#confirm-demo')\u001b[22m\n\u001b[2m    9 × locator resolved to <p class=\"mt-20\" id=\"confirm-demo\"></p>\u001b[22m\n\u001b[2m      - unexpected value \"\"\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#confirm-demo')\nExpected: \u001b[32m\"You pressed Cancel!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#confirm-demo')\u001b[22m\n\u001b[2m    9 × locator resolved to <p class=\"mt-20\" id=\"confirm-demo\"></p>\u001b[22m\n\u001b[2m      - unexpected value \"\"\u001b[22m\n\n    at D:\\Naeem\\playwright\\pwtypescript1\\tests\\alert.test.ts:20:47",
-                    "location": {
-                      "file": "D:\\Naeem\\playwright\\pwtypescript1\\tests\\alert.test.ts",
-                      "column": 47,
-                      "line": 20
-                    },
-                    "snippet": "\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[90m// Validate message\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#confirm-demo'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'You pressed Cancel!'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m\n \u001b[90m 23 |\u001b[39m \u001b[90m/*import { test, expect, Page, Dialog } from '@playwright/test';\u001b[39m\u001b[0m"
-                  },
-                  "errors": [
+                  "status": "passed",
+                  "duration": 8893,
+                  "errors": [],
+                  "stdout": [
                     {
-                      "location": {
-                        "file": "D:\\Naeem\\playwright\\pwtypescript1\\tests\\alert.test.ts",
-                        "column": 47,
-                        "line": 20
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#confirm-demo')\nExpected: \u001b[32m\"You pressed Cancel!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#confirm-demo')\u001b[22m\n\u001b[2m    9 × locator resolved to <p class=\"mt-20\" id=\"confirm-demo\"></p>\u001b[22m\n\u001b[2m      - unexpected value \"\"\u001b[22m\n\n\n\u001b[0m \u001b[90m 18 |\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[90m// Validate message\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#confirm-demo'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'You pressed Cancel!'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m\n \u001b[90m 23 |\u001b[39m \u001b[90m/*import { test, expect, Page, Dialog } from '@playwright/test';\u001b[39m\u001b[0m\n\u001b[2m    at D:\\Naeem\\playwright\\pwtypescript1\\tests\\alert.test.ts:20:47\u001b[22m"
+                      "text": "Current month: March\n"
+                    },
+                    {
+                      "text": "\u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "Selecting previous month\n"
                     }
                   ],
-                  "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-03-09T00:08:40.456Z",
+                  "startTime": "2026-03-21T13:45:51.834Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "screenshot",
                       "contentType": "image/png",
-                      "path": "D:\\Naeem\\playwright\\pwtypescript1\\test-results\\alert-Alert-handling-chromium\\test-failed-1.png"
-                    },
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "D:\\Naeem\\playwright\\pwtypescript1\\test-results\\alert-Alert-handling-chromium\\error-context.md"
+                      "path": "D:\\Naeem\\Naeem Backup\\playwright\\pwtypescript1\\test-results\\calendar-Calendar-demo-using-moment-chromium\\test-finished-1.png"
                     }
-                  ],
-                  "errorLocation": {
-                    "file": "D:\\Naeem\\playwright\\pwtypescript1\\tests\\alert.test.ts",
-                    "column": 47,
-                    "line": 20
-                  }
+                  ]
                 }
               ],
-              "status": "unexpected"
+              "status": "expected"
             }
           ],
-          "id": "527b80e32fc5d4fcd7f3-57f9057835d707cfb4e4",
-          "file": "alert.test.ts",
-          "line": 3,
-          "column": 5
+          "id": "d38dc42fc23f1a3d75f7-cef244cd7ed707f64600",
+          "file": "calendar.test.ts",
+          "line": 12,
+          "column": 6
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-03-09T00:08:37.254Z",
-    "duration": 12230.087,
-    "expected": 0,
+    "startTime": "2026-03-21T13:45:48.504Z",
+    "duration": 13963.661,
+    "expected": 1,
     "skipped": 0,
-    "unexpected": 1,
+    "unexpected": 0,
     "flaky": 0
   }
 }

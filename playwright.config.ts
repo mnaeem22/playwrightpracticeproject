@@ -3,9 +3,12 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
 
   testDir: './tests',
+  testMatch: ['**/calendar.test.ts'],  
+
   timeout: 30000,
   retries: 0,
   fullyParallel: true,
+  
 
   reporter: [
     ['dot'],
@@ -19,11 +22,15 @@ export default defineConfig({
       use: {
         browserName: 'chromium',
         headless: false,
-        screenshot: 'only-on-failure',
+        launchOptions: {
+          slowMo: 1000
+        },
+        screenshot: 'on',
         video: 'retain-on-failure',
         trace: 'retain-on-failure'
       }
     }
   ]
+  
 
 });
