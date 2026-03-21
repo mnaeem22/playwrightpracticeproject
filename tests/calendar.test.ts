@@ -12,71 +12,62 @@ test("Calendar test", async({page}) => {
 test.only("Calendar demo using moment", async ({ page }) => {
     await page.goto("https://www.tutorialspoint.com/selenium/practice/date-picker.php");
 
-    await page.click("#datetimepicker1");
-
-    //await selectMonth(page, "December");
-
-   const prevMonthButton = page.locator('.flatpickr-prev-month:visible');
-   //const previousMonthButton = page.locator('span[aria-label="February 4, 2026"]').click();
     
-   const nextMonthButton = page.locator(".flatpickr-next-month");
     
-    //await prevMonthButton.click()
-    //await page.locator("//span[contains(text(),'4')][position()=1]").click();
+    
+    await selectMonthDate(17, "February");
 
-    const calendar = page.locator('.flatpickr-calendar:visible');   
-    //await calendar.locator('.flatpickr-prev-month').click();
-    const monthDropdown = await calendar.locator('.flatpickr-monthDropdown-months');
-    //  await calendar
-    //     .locator('.flatpickr-day:not(.nextMonthDay):not(.prevMonthDay)')
-    //     .filter({ hasText: /^4$/ })
-    //     .click();
+    await page.reload();
 
-     let datetoSelect:string = "February";
+    await selectMonthDate(14, "April");
 
-     //while(await monthDropdown.textContent() !== "January") {
+        await page.reload();
 
-     const currentMonth =  moment().format("MMMM");
-      console.log("Current month: " + currentMonth);
+    await selectMonthDate(21, "March");
 
-      const isBefore = moment(datetoSelect, 'MMMM').isBefore(moment(currentMonth, 'MMMM')); 
-      console.log(isBefore);
-
-
-    if (isBefore) {
-        console.log("Selecting previous month");
-        await calendar.locator('.flatpickr-prev-month').click();
-     } else {
-        console.log("Selecting next month");
-        await calendar.locator('.flatpickr-next-month').click();
-     }
-
-        monthDropdown.selectOption({label: datetoSelect});
-        await calendar
-         .locator('.flatpickr-day:not(.nextMonthDay):not(.prevMonthDay)')
-         .filter({ hasText: /^4$/ })
-         .click();
-
-        await page.waitForTimeout(1000); // Wait for the dropdown to update
-     //}
-
-
-
-    //await page.waitForTimeout(3000);
+    await page.waitForTimeout(1000); // Wait for the dropdown to update
 
 
 
 
+    async function selectMonthDate(date:number, datetoSelect:string) {
+        await page.click("#datetimepicker1");
+     
+        const calendar = page.locator('.flatpickr-calendar:visible');
+             const monthDropdown = await calendar.locator('.flatpickr-monthDropdown-months');
+     
+        const currentMonth = moment().format("MMMM");
+        console.log("Current month: " + currentMonth);
+
+        const isBefore = moment(datetoSelect, 'MMMM').isBefore(moment(currentMonth, 'MMMM'));
+        console.log(isBefore);
+
+
+        if (isBefore) {
+            console.log("Selecting previous month");
+            await calendar.locator('.flatpickr-prev-month').click();
+        } else {
+            console.log("Selecting next month");
+            await calendar.locator('.flatpickr-next-month').click();
+        }
+
+        monthDropdown.selectOption({ label: datetoSelect });
+        await calendar.locator(`.flatpickr-day:not(.nextMonthDay):not(.prevMonthDay):has-text("${date}")`).click();
+    }
 });
 
-async function selectMonth(page: Page, monthName: string) {
 
-    // Target ONLY visible dropdown (important fix)
-    const monthDropdown = page.locator(".flatpickr-monthDropdown-months:visible");
 
-    // Wait for it to be visible
-    await monthDropdown.waitFor();
 
-    // Select month
-    await monthDropdown.selectOption({ label: monthName });
-}
+
+// async function selectMonth(page: Page, monthName: string) {
+
+//     // Target ONLY visible dropdown (important fix)
+//     const monthDropdown = page.locator(".flatpickr-monthDropdown-months:visible");
+
+//     // Wait for it to be visible
+//     await monthDropdown.waitFor();
+
+//     // Select month
+//     await monthDropdown.selectOption({ label: monthName });
+// }
