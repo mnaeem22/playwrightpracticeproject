@@ -13,13 +13,19 @@ test("Login test demo", async() => {
     await page.fill("input[name='email']", "mnaeem@gmail.com")
     await page.fill("input[name='password']", "Password123")
     await page.click("input[value='Login']")
-    await page.waitForTimeout(5000);
+   
 
-  const newContext =await browser.newContext();
+    await page.close();
+    await context.close();
+    await browser.close();
+   
+//     await page.waitForTimeout(5000);
 
-    const newPage = await newContext.newPage();
-    await newPage.goto("https://ecommerce-playground.lambdatest.io/index.php?route=account/account");
-    await newPage.waitForTimeout(5000);
+//   const newContext =await browser.newContext();
+
+//     const newPage = await newContext.newPage();
+//     await newPage.goto("https://ecommerce-playground.lambdatest.io/index.php?route=account/account");
+//     await newPage.waitForTimeout(5000);
 
 
 })
